@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #090c0b;
+  --bg-sidebar: #0e1311;
+  --bg-surface: #131a17;
+  --bg-surface-hover: #1a231f;
+  --bg-composer: #121815;
+  --bg-user-bubble: #1b2722;
+  --bg-code: #0c100e;
+  --bg-accent-soft: rgba(232, 184, 109, 0.13);
+  --bg-mint-soft: rgba(62, 213, 152, 0.12);
+  --border-subtle: rgba(226, 232, 228, 0.09);
+  --border-strong: rgba(226, 232, 228, 0.18);
+  --border-accent: rgba(232, 184, 109, 0.48);
+  --text-primary: #f2f5f3;
+  --text-secondary: #adb8b1;
+  --text-muted: #76847c;
+  --accent-brass: #e8b86d;
+  --accent-brass-hover: #f0c684;
+  --accent-brass-ink: #0b0e0c;
+  --accent-mint: #3ed598;
+  --accent-danger: #f07b7b;
+  --bg-danger-soft: rgba(240, 123, 123, 0.11);
+  --shadow-composer: 0 18px 48px -24px rgba(0, 0, 0, 0.72), 0 0 0 1px var(--border-subtle);
+  --aura-main: radial-gradient(
+    ellipse 56% 40% at 50% 34%,
+    rgba(232, 184, 109, 0.12) 0%,
+    rgba(62, 213, 152, 0.05) 45%,
+    transparent 76%
+  );
+  color-scheme: dark;
+}
+
+.theme-light {
+  --bg-canvas: #f6f4ee;
+  --bg-sidebar: #edeae1;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #e5e1d6;
+  --bg-composer: #ffffff;
+  --bg-user-bubble: #e6e2d6;
+  --bg-code: #161b18;
+  --bg-accent-soft: rgba(154, 104, 24, 0.11);
+  --bg-mint-soft: rgba(15, 138, 95, 0.1);
+  --border-subtle: rgba(22, 30, 26, 0.1);
+  --border-strong: rgba(22, 30, 26, 0.2);
+  --border-accent: rgba(154, 104, 24, 0.45);
+  --text-primary: #141c18;
+  --text-secondary: #414d46;
+  --text-muted: #647069;
+  --accent-brass: #9a6818;
+  --accent-brass-hover: #835610;
+  --accent-brass-ink: #faf8f3;
+  --accent-mint: #0f8a5f;
+  --accent-danger: #b52b2b;
+  --bg-danger-soft: rgba(181, 43, 43, 0.09);
+  --shadow-composer: 0 16px 38px -22px rgba(20, 28, 24, 0.2), 0 0 0 1px var(--border-subtle);
+  --aura-main: radial-gradient(
+    ellipse 56% 40% at 50% 34%,
+    rgba(154, 104, 24, 0.1) 0%,
+    rgba(15, 138, 95, 0.05) 48%,
+    transparent 76%
+  );
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--bg-accent-soft);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-brass);
+    outline-offset: 2px;
+  }
+}
+
+.nexa-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.nexa-aura {
+  background: var(--aura-main);
+}
+
+.nexa-composer-shell {
+  background-color: var(--bg-composer);
+  box-shadow: var(--shadow-composer);
+  transition: box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nexa-composer-shell:focus-within {
+  box-shadow:
+    0 20px 52px -24px rgba(0, 0, 0, 0.68),
+    0 0 0 1px var(--border-accent);
+}
+
+.nexa-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.nexa-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.nexa-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nexa-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+
+/* Streaming cursor */
+@keyframes nexa-caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+
+.nexa-stream-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.18em;
+  border-radius: 2px;
+  background-color: var(--accent-brass);
+  animation: nexa-caret-blink 900ms steps(1) infinite;
+}
+
+/* Voice orb & waveform */
+@keyframes nexa-wave-speak {
+  0%, 100% { transform: scaleY(0.24); }
+  50% { transform: scaleY(0.95); }
+}
+
+@keyframes nexa-wave-think {
+  0%, 100% { opacity: 0.45; transform: scaleY(0.22); }
+  50% { opacity: 1; transform: scaleY(0.58); }
+}
+
+@keyframes nexa-orb-breathe {
+  0%, 100% { transform: scale(0.95); opacity: 0.62; }
+  50% { transform: scale(1.1); opacity: 0.95; }
+}
+
+.nexa-wave-speak {
+  animation: nexa-wave-speak 880ms ease-in-out infinite;
+}
+
+.nexa-wave-think {
+  animation: nexa-wave-think 1300ms ease-in-out infinite;
+}
+
+.nexa-orb-listen {
+  animation: nexa-orb-breathe 1300ms ease-in-out infinite;
+}
+
+.nexa-orb-speak {
+  animation: nexa-orb-breathe 1050ms ease-in-out infinite;
+}
+
+.nexa-orb-think {
+  animation: nexa-orb-breathe 1750ms ease-in-out infinite;
+}
+
+/* Message entrance */
+@keyframes nexa-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nexa-msg-in {
+  animation: nexa-msg-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-stream-cursor,
+  .nexa-wave-speak,
+  .nexa-wave-think,
+  .nexa-orb-listen,
+  .nexa-orb-speak,
+  .nexa-orb-think,
+  .nexa-msg-in {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}

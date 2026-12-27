@@ -1,0 +1,6 @@
+{
+  "name": "NEXA AI",
+  "description": "Your AI Toolkit. One Smart Place. Discover focused AI productivity tools to write, summarize, caption, generate titles, and rewrite text faster.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
